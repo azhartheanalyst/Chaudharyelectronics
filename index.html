@@ -1,667 +1,622 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <title>Chaudhary Electronics & Fan House</title>
-<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet"/>
 <style>
-  :root {
-    --green: #00e676;
-    --green-mid: #00c853;
-    --green-dark: #00701a;
-    --bg: #080f0a;
-    --bg2: #0d1a10;
-    --bg3: #112216;
-    --card: #0f1f13;
-    --card2: #152918;
-    --border: rgba(0,230,118,0.13);
-    --border2: rgba(0,230,118,0.25);
-    --text: #e8f5e9;
-    --muted: #6a8f72;
-    --white: #ffffff;
-  }
+/* ═══════════════════════════════════════
+   THEME TOKENS — Dark & Light
+═══════════════════════════════════════ */
+:root {
+  --green:      #00e676;
+  --green-mid:  #00c853;
+  --green-dark: #007a1e;
+  --green-glow: rgba(0,230,118,0.22);
+  --a:          0,230,118; /* accent rgb shorthand */
+}
 
-  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+[data-theme="dark"] {
+  --bg:       #080f0a;
+  --bg2:      #0c1810;
+  --bg3:      #111f15;
+  --card:     #0f1f13;
+  --card2:    #142818;
+  --border:   rgba(0,230,118,0.11);
+  --border2:  rgba(0,230,118,0.26);
+  --text:     #ddf0e2;
+  --muted:    #567860;
+  --heading:  #ffffff;
+  --navbg:    rgba(8,15,10,0.86);
+  --shadow:   rgba(0,0,0,0.45);
+  --imgbri:   brightness(0.82) saturate(1.1);
+  --imgbri2:  brightness(0.50) saturate(1.1);
+  --imgbri3:  brightness(0.42) saturate(1.3);
+}
 
-  html { scroll-behavior: smooth; }
+[data-theme="light"] {
+  --bg:       #f3faf5;
+  --bg2:      #e9f5ed;
+  --bg3:      #dff0e6;
+  --card:     #ffffff;
+  --card2:    #f6fdf8;
+  --border:   rgba(0,140,55,0.14);
+  --border2:  rgba(0,170,65,0.30);
+  --text:     #1c2e20;
+  --muted:    #4a6e54;
+  --heading:  #0d1f11;
+  --navbg:    rgba(243,250,245,0.92);
+  --shadow:   rgba(0,70,25,0.10);
+  --imgbri:   brightness(0.88) saturate(1.1);
+  --imgbri2:  brightness(0.52) saturate(1.1);
+  --imgbri3:  brightness(0.40) saturate(1.3);
+}
 
-  body {
-    font-family: 'DM Sans', sans-serif;
-    background: var(--bg);
-    color: var(--text);
-    overflow-x: hidden;
-    cursor: none;
-  }
+/* ═══════════════════════════════════════
+   RESET
+═══════════════════════════════════════ */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{
+  font-family:'DM Sans',sans-serif;
+  background:var(--bg); color:var(--text);
+  overflow-x:hidden; cursor:none;
+  transition:background .35s,color .35s;
+  -webkit-font-smoothing:antialiased;
+}
+@media(hover:none){body{cursor:auto;}}
+img{display:block;max-width:100%;}
+a{text-decoration:none;}
 
-  /* CUSTOM CURSOR */
-  .cursor {
-    position: fixed; width: 12px; height: 12px;
-    background: var(--green); border-radius: 50%;
-    pointer-events: none; z-index: 9999;
-    transform: translate(-50%,-50%);
-    transition: transform 0.1s ease, width 0.2s, height 0.2s, opacity 0.2s;
-  }
-  .cursor-ring {
-    position: fixed; width: 36px; height: 36px;
-    border: 1.5px solid var(--green); border-radius: 50%;
-    pointer-events: none; z-index: 9998;
-    transform: translate(-50%,-50%);
-    transition: transform 0.18s ease, width 0.25s, height 0.25s, opacity 0.2s;
-    opacity: 0.5;
-  }
-  body:has(a:hover) .cursor, body:has(button:hover) .cursor { width: 20px; height: 20px; }
-  body:has(a:hover) .cursor-ring, body:has(button:hover) .cursor-ring { width: 52px; height: 52px; opacity: 0.8; }
+/* ═══════════════════════════════════════
+   FLUID TYPE SCALE
+   Every size uses clamp(mobile, fluid, desktop)
+   so text is ALWAYS right-sized
+═══════════════════════════════════════ */
+.f-hero    {font-family:'Syne',sans-serif;font-weight:800;font-size:clamp(1.55rem,4.5vw,3.4rem);line-height:1.12;letter-spacing:-0.02em;}
+.f-section {font-family:'Syne',sans-serif;font-weight:800;font-size:clamp(1.2rem,2.8vw,2.2rem);line-height:1.18;letter-spacing:-0.015em;}
+.f-cta     {font-family:'Syne',sans-serif;font-weight:800;font-size:clamp(1.1rem,2.4vw,2rem);  line-height:1.18;letter-spacing:-0.015em;}
+.f-card    {font-family:'Syne',sans-serif;font-weight:700;font-size:clamp(0.85rem,1.6vw,1rem); line-height:1.3;}
+.f-logo    {font-family:'Syne',sans-serif;font-weight:800;font-size:clamp(0.82rem,1.8vw,1.05rem);}
+.f-nav     {font-size:clamp(0.76rem,1.3vw,0.86rem);font-weight:500;letter-spacing:0.03em;}
+.f-body    {font-size:clamp(0.83rem,1.5vw,0.95rem);line-height:1.72;}
+.f-small   {font-size:clamp(0.7rem,1.2vw,0.80rem);}
+.f-label   {font-size:clamp(0.62rem,1.1vw,0.72rem);font-weight:700;letter-spacing:0.11em;text-transform:uppercase;}
+.f-stat    {font-family:'Syne',sans-serif;font-weight:800;font-size:clamp(1.3rem,3vw,2rem);line-height:1;}
+.f-price   {font-family:'Syne',sans-serif;font-weight:800;font-size:clamp(0.95rem,1.8vw,1.15rem);}
+.f-phone   {font-family:'Syne',sans-serif;font-weight:800;font-size:clamp(1.1rem,2.5vw,1.65rem);letter-spacing:-0.02em;}
+.f-badge   {font-size:clamp(0.62rem,1.2vw,0.74rem);font-weight:600;letter-spacing:0.05em;}
+.accent    {color:var(--green);}
 
-  /* NOISE OVERLAY */
-  body::before {
-    content: '';
-    position: fixed; inset: 0;
-    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
-    pointer-events: none; z-index: 0; opacity: 0.4;
-  }
+/* ═══════════════════════════════════════
+   NOISE + CURSOR
+═══════════════════════════════════════ */
+body::before{
+  content:'';position:fixed;inset:0;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.025'/%3E%3C/svg%3E");
+  pointer-events:none;z-index:0;
+  opacity:.3;transition:opacity .35s;
+}
+[data-theme="light"] body::before{opacity:.07;}
 
-  /* ─── NAV ─── */
-  nav {
-    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
-    display: flex; align-items: center; justify-content: space-between;
-    padding: 1.1rem 4rem;
-    background: rgba(8,15,10,0.82);
-    backdrop-filter: blur(18px);
-    border-bottom: 1px solid var(--border);
-    transition: padding 0.3s;
-  }
-  .nav-logo {
-    display: flex; align-items: center; gap: 0.75rem;
-    font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1.15rem;
-    letter-spacing: 0.02em; color: var(--white); text-decoration: none;
-  }
-  .logo-icon {
-    width: 38px; height: 38px;
-    background: linear-gradient(135deg, var(--green-dark), var(--green));
-    border-radius: 10px;
-    display: flex; align-items: center; justify-content: center;
-    font-size: 1.2rem; flex-shrink: 0;
-    box-shadow: 0 0 18px rgba(0,230,118,0.35);
-  }
-  .logo-text span { color: var(--green); }
-  nav ul { display: flex; gap: 2.5rem; list-style: none; }
-  nav ul a {
-    font-size: 0.9rem; font-weight: 500; color: var(--muted);
-    text-decoration: none; letter-spacing: 0.04em;
-    transition: color 0.2s; position: relative;
-  }
-  nav ul a::after {
-    content: ''; position: absolute; bottom: -4px; left: 0; width: 0; height: 1.5px;
-    background: var(--green); transition: width 0.3s;
-  }
-  nav ul a:hover { color: var(--green); }
-  nav ul a:hover::after { width: 100%; }
-  .nav-cta {
-    background: var(--green); color: var(--bg); border: none;
-    padding: 0.6rem 1.5rem; border-radius: 8px;
-    font-family: 'Syne', sans-serif; font-weight: 700; font-size: 0.88rem;
-    cursor: none; letter-spacing: 0.04em;
-    transition: box-shadow 0.2s, transform 0.15s;
-    box-shadow: 0 0 18px rgba(0,230,118,0.3);
-  }
-  .nav-cta:hover { box-shadow: 0 0 32px rgba(0,230,118,0.5); transform: translateY(-1px); }
+.cursor     {position:fixed;width:10px;height:10px;background:var(--green);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:width .16s,height .16s;}
+.cursor-ring{position:fixed;width:32px;height:32px;border:1.5px solid var(--green);border-radius:50%;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);opacity:.42;transition:width .2s,height .2s,opacity .2s;}
+@media(hover:none){.cursor,.cursor-ring{display:none;}}
 
-  /* ─── HERO ─── */
-  .hero {
-    min-height: 100vh;
-    display: grid; place-items: center;
-    position: relative; overflow: hidden;
-    padding: 8rem 4rem 4rem;
-  }
-  .hero-bg {
-    position: absolute; inset: 0; z-index: 0;
-    background:
-      radial-gradient(ellipse 70% 60% at 60% 40%, rgba(0,200,83,0.12) 0%, transparent 70%),
-      radial-gradient(ellipse 50% 50% at 10% 80%, rgba(0,112,26,0.15) 0%, transparent 60%),
-      radial-gradient(ellipse 40% 40% at 90% 10%, rgba(0,230,118,0.08) 0%, transparent 60%);
-  }
-  .hero-grid {
-    position: absolute; inset: 0;
-    background-image:
-      linear-gradient(rgba(0,230,118,0.04) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(0,230,118,0.04) 1px, transparent 1px);
-    background-size: 60px 60px;
-  }
-  .hero-content {
-    position: relative; z-index: 1;
-    display: grid; grid-template-columns: 1fr 1fr;
-    gap: 4rem; align-items: center; max-width: 1200px; width: 100%;
-  }
-  .hero-badge {
-    display: inline-flex; align-items: center; gap: 0.5rem;
-    background: rgba(0,230,118,0.1); border: 1px solid var(--border2);
-    border-radius: 99px; padding: 0.35rem 1rem;
-    font-size: 0.78rem; font-weight: 500; color: var(--green);
-    letter-spacing: 0.08em; margin-bottom: 1.5rem;
-    animation: fadeUp 0.6s ease both;
-  }
-  .hero-badge::before { content: '●'; font-size: 0.5rem; animation: pulse 2s infinite; }
-  @keyframes pulse { 0%,100% { opacity:1; } 50% { opacity:0.3; } }
-  .hero-title {
-    font-family: 'Syne', sans-serif; font-weight: 800;
-    font-size: clamp(2.8rem, 5vw, 4.2rem);
-    line-height: 1.08; letter-spacing: -0.02em;
-    color: var(--white); margin-bottom: 1.5rem;
-    animation: fadeUp 0.6s 0.1s ease both;
-  }
-  .hero-title .accent { color: var(--green); display: block; }
-  .hero-desc {
-    font-size: 1.05rem; color: var(--muted); line-height: 1.7;
-    max-width: 460px; margin-bottom: 2.5rem;
-    animation: fadeUp 0.6s 0.2s ease both;
-  }
-  .hero-actions {
-    display: flex; gap: 1rem; flex-wrap: wrap;
-    animation: fadeUp 0.6s 0.3s ease both;
-  }
-  .btn-primary {
-    background: var(--green); color: var(--bg);
-    padding: 0.9rem 2rem; border-radius: 10px; border: none;
-    font-family: 'Syne', sans-serif; font-weight: 700; font-size: 0.95rem;
-    cursor: none; letter-spacing: 0.03em;
-    transition: box-shadow 0.2s, transform 0.15s;
-    box-shadow: 0 0 24px rgba(0,230,118,0.35);
-    text-decoration: none; display: inline-block;
-  }
-  .btn-primary:hover { box-shadow: 0 0 40px rgba(0,230,118,0.55); transform: translateY(-2px); }
-  .btn-outline {
-    background: transparent; color: var(--green);
-    padding: 0.9rem 2rem; border-radius: 10px;
-    border: 1.5px solid var(--border2);
-    font-family: 'Syne', sans-serif; font-weight: 600; font-size: 0.95rem;
-    cursor: none; letter-spacing: 0.03em;
-    transition: background 0.2s, box-shadow 0.2s, transform 0.15s;
-    text-decoration: none; display: inline-block;
-  }
-  .btn-outline:hover { background: rgba(0,230,118,0.07); transform: translateY(-2px); }
-  .hero-stats {
-    display: flex; gap: 2.5rem; margin-top: 3rem;
-    animation: fadeUp 0.6s 0.4s ease both;
-  }
-  .stat { display: flex; flex-direction: column; gap: 0.2rem; }
-  .stat-num {
-    font-family: 'Syne', sans-serif; font-weight: 800; font-size: 2rem;
-    color: var(--green); line-height: 1;
-  }
-  .stat-label { font-size: 0.78rem; color: var(--muted); letter-spacing: 0.06em; }
+/* ═══════════════════════════════════════
+   THEME TOGGLE
+═══════════════════════════════════════ */
+.theme-toggle{
+  position:relative;
+  width:54px;height:28px;border-radius:99px;
+  background:var(--card);border:1.5px solid var(--border2);
+  cursor:none;flex-shrink:0;
+  transition:background .3s,border-color .3s,box-shadow .25s;
+  box-shadow:0 0 0 0 var(--green-glow);
+}
+.theme-toggle:hover{box-shadow:0 0 14px var(--green-glow);border-color:var(--green);}
+.toggle-knob{
+  position:absolute;top:3px;left:3px;
+  width:20px;height:20px;border-radius:50%;
+  background:var(--green);
+  display:flex;align-items:center;justify-content:center;
+  font-size:0.65rem;
+  transition:transform .3s cubic-bezier(.34,1.56,.64,1),background .3s;
+}
+[data-theme="light"] .toggle-knob{transform:translateX(26px);}
+.toggle-icon-dark {display:block;}
+.toggle-icon-light{display:none;}
+[data-theme="light"] .toggle-icon-dark {display:none;}
+[data-theme="light"] .toggle-icon-light{display:block;}
 
-  /* Hero visual */
-  .hero-visual {
-    position: relative; display: flex; align-items: center; justify-content: center;
-    animation: fadeUp 0.6s 0.2s ease both;
-  }
-  .hero-orb {
-    width: 380px; height: 380px; border-radius: 50%;
-    background: radial-gradient(circle at 35% 35%, rgba(0,230,118,0.25), rgba(0,112,26,0.1) 50%, transparent 70%);
-    border: 1px solid var(--border2);
-    display: flex; align-items: center; justify-content: center;
-    position: relative;
-    animation: orbFloat 6s ease-in-out infinite;
-  }
-  @keyframes orbFloat { 0%,100%{transform:translateY(0);} 50%{transform:translateY(-18px);} }
-  .hero-orb::before {
-    content:''; position:absolute; inset:-1px; border-radius:50%;
-    background: conic-gradient(from 0deg, var(--green) 0deg, transparent 60deg, transparent 300deg, var(--green) 360deg);
-    opacity: 0.3; animation: spin 8s linear infinite;
-  }
-  @keyframes spin { to { transform: rotate(360deg); } }
-  .orb-inner {
-    width: 260px; height: 260px; border-radius: 50%;
-    background: var(--card); border: 1px solid var(--border);
-    display: flex; align-items: center; justify-content: center;
-    font-size: 5rem; position: relative; z-index: 1;
-    box-shadow: 0 0 60px rgba(0,230,118,0.15), inset 0 0 40px rgba(0,230,118,0.06);
-  }
-  .orbit-dot {
-    position: absolute; width: 10px; height: 10px; border-radius: 50%;
-    background: var(--green); box-shadow: 0 0 12px var(--green);
-  }
-  .orbit-dot-1 { top: 20px; right: 50px; animation: orbitPop 3s 0s ease-in-out infinite; }
-  .orbit-dot-2 { bottom: 40px; left: 30px; animation: orbitPop 3s 1s ease-in-out infinite; }
-  .orbit-dot-3 { top: 50%; right: -5px; animation: orbitPop 3s 2s ease-in-out infinite; }
-  @keyframes orbitPop { 0%,100%{transform:scale(1);opacity:1;} 50%{transform:scale(1.6);opacity:0.5;} }
+/* ═══════════════════════════════════════
+   NAV
+═══════════════════════════════════════ */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:200;
+  display:flex;align-items:center;justify-content:space-between;gap:1rem;
+  padding:0.8rem clamp(1rem,5vw,3.5rem);
+  background:var(--navbg);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--border);
+  transition:background .35s,border-color .35s;
+}
+.nav-logo{display:flex;align-items:center;gap:0.55rem;flex-shrink:0;}
+.logo-icon{
+  width:34px;height:34px;border-radius:9px;flex-shrink:0;
+  background:linear-gradient(135deg,var(--green-dark),var(--green));
+  display:flex;align-items:center;justify-content:center;font-size:1rem;
+  box-shadow:0 0 14px rgba(var(--a),.35);
+}
+.logo-txt{color:var(--heading);}
+.logo-txt span{color:var(--green);}
+nav ul{display:flex;gap:clamp(0.9rem,2.2vw,2rem);list-style:none;}
+nav ul a{color:var(--muted);position:relative;transition:color .2s;}
+nav ul a::after{content:'';position:absolute;bottom:-3px;left:0;width:0;height:1.5px;background:var(--green);transition:width .26s;}
+nav ul a:hover{color:var(--green);}
+nav ul a:hover::after{width:100%;}
+.nav-right{display:flex;align-items:center;gap:0.7rem;}
+.nav-cta{
+  background:var(--green);color:#060e08;border:none;
+  padding:0.5rem 1.1rem;border-radius:8px;
+  font-family:'Syne',sans-serif;font-weight:700;
+  font-size:clamp(0.68rem,1.4vw,0.82rem);letter-spacing:0.04em;
+  cursor:none;transition:box-shadow .2s,transform .15s;
+  box-shadow:0 0 14px rgba(var(--a),.28);white-space:nowrap;
+}
+.nav-cta:hover{box-shadow:0 0 26px rgba(var(--a),.5);transform:translateY(-1px);}
 
-  /* Float cards */
-  .float-card {
-    position: absolute; background: var(--card); border: 1px solid var(--border);
-    border-radius: 14px; padding: 0.9rem 1.2rem;
-    display: flex; align-items: center; gap: 0.7rem;
-    font-size: 0.82rem; font-weight: 500; color: var(--text);
-    backdrop-filter: blur(12px);
-    box-shadow: 0 8px 32px rgba(0,0,0,0.4);
-    white-space: nowrap;
-  }
-  .float-card .fc-icon { font-size: 1.4rem; }
-  .float-card .fc-val { font-family: 'Syne', sans-serif; font-weight: 700; color: var(--green); }
-  .float-card-1 { top: 40px; left: -20px; animation: floatCard 5s 0s ease-in-out infinite; }
-  .float-card-2 { bottom: 60px; right: -30px; animation: floatCard 5s 1.5s ease-in-out infinite; }
-  .float-card-3 { bottom: 10px; left: 10px; animation: floatCard 5s 0.7s ease-in-out infinite; }
-  @keyframes floatCard { 0%,100%{transform:translateY(0);} 50%{transform:translateY(-10px);} }
+/* ═══════════════════════════════════════
+   HERO
+═══════════════════════════════════════ */
+.hero{
+  min-height:100svh;display:grid;place-items:center;
+  position:relative;overflow:hidden;
+  padding:clamp(4.5rem,10vw,7.5rem) clamp(1rem,5vw,3.5rem) clamp(2rem,5vw,3.5rem);
+}
+.hero-bg{
+  position:absolute;inset:0;z-index:0;
+  background:
+    radial-gradient(ellipse 70% 60% at 62% 42%,rgba(0,200,83,.10) 0%,transparent 68%),
+    radial-gradient(ellipse 50% 50% at 8%  80%,rgba(0,112,26,.13) 0%,transparent 62%),
+    radial-gradient(ellipse 40% 40% at 92% 10%,rgba(0,230,118,.07) 0%,transparent 60%);
+  transition:opacity .35s;
+}
+[data-theme="light"] .hero-bg{
+  background:
+    radial-gradient(ellipse 70% 60% at 62% 42%,rgba(0,180,70,.09) 0%,transparent 68%),
+    radial-gradient(ellipse 50% 50% at 8%  80%,rgba(0,130,50,.09) 0%,transparent 62%);
+}
+.hero-grid{
+  position:absolute;inset:0;
+  background-image:
+    linear-gradient(rgba(var(--a),.038) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(var(--a),.038) 1px,transparent 1px);
+  background-size:52px 52px;
+}
+.hero-content{
+  position:relative;z-index:1;
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:clamp(1.8rem,5vw,4rem);align-items:center;
+  max-width:1200px;width:100%;
+}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:0.4rem;
+  background:rgba(var(--a),.09);border:1px solid var(--border2);
+  border-radius:99px;padding:0.28rem 0.85rem;margin-bottom:clamp(0.7rem,2vw,1.1rem);
+  color:var(--green);animation:fadeUp .6s ease both;
+}
+.hero-badge::before{content:'●';font-size:0.42rem;animation:pulse 2s infinite;}
+@keyframes pulse{0%,100%{opacity:1;}50%{opacity:.25;}}
+.hero-title{color:var(--heading);margin-bottom:clamp(0.7rem,2vw,1.2rem);animation:fadeUp .6s .1s ease both;}
+.hero-title .accent{display:block;}
+.hero-desc{color:var(--muted);max-width:440px;margin-bottom:clamp(1.2rem,2.5vw,2rem);animation:fadeUp .6s .2s ease both;}
+.hero-actions{display:flex;gap:0.65rem;flex-wrap:wrap;animation:fadeUp .6s .3s ease both;}
+.btn-primary{
+  background:var(--green);color:#050d07;border:none;
+  padding:clamp(0.55rem,1.4vw,0.8rem) clamp(1rem,2.2vw,1.7rem);
+  border-radius:9px;font-family:'Syne',sans-serif;font-weight:700;
+  font-size:clamp(0.76rem,1.5vw,0.9rem);letter-spacing:0.03em;
+  cursor:none;display:inline-block;
+  transition:box-shadow .2s,transform .15s;
+  box-shadow:0 0 20px rgba(var(--a),.30);
+}
+.btn-primary:hover{box-shadow:0 0 34px rgba(var(--a),.52);transform:translateY(-2px);}
+.btn-outline{
+  background:transparent;color:var(--green);
+  padding:clamp(0.55rem,1.4vw,0.8rem) clamp(1rem,2.2vw,1.7rem);
+  border-radius:9px;border:1.5px solid var(--border2);
+  font-family:'Syne',sans-serif;font-weight:600;
+  font-size:clamp(0.76rem,1.5vw,0.9rem);letter-spacing:0.03em;
+  cursor:none;display:inline-block;
+  transition:background .2s,transform .15s;
+}
+.btn-outline:hover{background:rgba(var(--a),.08);transform:translateY(-2px);}
+.hero-stats{
+  display:flex;gap:clamp(1.2rem,3.5vw,2.5rem);
+  margin-top:clamp(1.5rem,3.5vw,2.5rem);
+  animation:fadeUp .6s .4s ease both;flex-wrap:wrap;
+}
+.stat{display:flex;flex-direction:column;gap:0.12rem;}
+.stat-label{color:var(--muted);}
 
-  @keyframes fadeUp {
-    from { opacity: 0; transform: translateY(24px); }
-    to   { opacity: 1; transform: translateY(0); }
-  }
+/* Hero orb */
+.hero-visual{position:relative;display:flex;align-items:center;justify-content:center;animation:fadeUp .6s .2s ease both;}
+.hero-orb{
+  width:clamp(240px,35vw,360px);height:clamp(240px,35vw,360px);
+  border-radius:50%;
+  background:radial-gradient(circle at 35% 35%,rgba(var(--a),.20),rgba(0,112,26,.09) 50%,transparent 70%);
+  border:1px solid var(--border2);
+  display:flex;align-items:center;justify-content:center;
+  position:relative;animation:orbFloat 6s ease-in-out infinite;
+}
+@keyframes orbFloat{0%,100%{transform:translateY(0);}50%{transform:translateY(-14px);}}
+.hero-orb::before{
+  content:'';position:absolute;inset:-1px;border-radius:50%;
+  background:conic-gradient(from 0deg,var(--green) 0deg,transparent 55deg,transparent 305deg,var(--green) 360deg);
+  opacity:.26;animation:spin 9s linear infinite;
+}
+@keyframes spin{to{transform:rotate(360deg);}}
+.orb-inner{
+  width:62%;height:62%;border-radius:50%;
+  background:var(--card);border:1px solid var(--border);
+  display:flex;align-items:center;justify-content:center;
+  font-size:clamp(2.2rem,5vw,4rem);position:relative;z-index:1;
+  box-shadow:0 0 44px rgba(var(--a),.12),inset 0 0 28px rgba(var(--a),.05);
+}
+.orbit-dot{position:absolute;width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 9px var(--green);}
+.orbit-dot-1{top:14px;right:42px;animation:orbitPop 3s 0s ease-in-out infinite;}
+.orbit-dot-2{bottom:32px;left:26px;animation:orbitPop 3s 1s ease-in-out infinite;}
+.orbit-dot-3{top:50%;right:-4px;animation:orbitPop 3s 2s ease-in-out infinite;}
+@keyframes orbitPop{0%,100%{transform:scale(1);opacity:1;}50%{transform:scale(1.7);opacity:.38;}}
+.float-card{
+  position:absolute;background:var(--card);border:1px solid var(--border);
+  border-radius:11px;padding:clamp(0.55rem,1.4vw,0.8rem) clamp(0.7rem,1.8vw,1rem);
+  display:flex;align-items:center;gap:0.5rem;color:var(--text);
+  backdrop-filter:blur(12px);box-shadow:0 5px 22px var(--shadow);white-space:nowrap;
+}
+.float-card .fc-icon{font-size:clamp(0.95rem,2.2vw,1.2rem);}
+.float-card .fc-val{color:var(--green);font-family:'Syne',sans-serif;font-weight:700;font-size:clamp(0.68rem,1.3vw,0.78rem);}
+.float-card .fc-sub{font-size:clamp(0.58rem,1.1vw,0.66rem);color:var(--muted);}
+.float-card-1{top:clamp(16px,4%,38px);left:-14px;animation:floatCard 5s 0s ease-in-out infinite;}
+.float-card-2{bottom:clamp(24px,6%,55px);right:-22px;animation:floatCard 5s 1.5s ease-in-out infinite;}
+.float-card-3{bottom:clamp(0px,2%,10px);left:clamp(0px,2%,8px);animation:floatCard 5s .7s ease-in-out infinite;}
+@keyframes floatCard{0%,100%{transform:translateY(0);}50%{transform:translateY(-8px);}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:translateY(0);}}
 
-  /* ─── SECTION BASE ─── */
-  section { padding: 6rem 4rem; position: relative; }
-  .section-label {
-    display: inline-flex; align-items: center; gap: 0.5rem;
-    font-size: 0.75rem; font-weight: 600; letter-spacing: 0.12em;
-    color: var(--green); text-transform: uppercase; margin-bottom: 1rem;
-  }
-  .section-label::before { content: ''; width: 24px; height: 1.5px; background: var(--green); }
-  .section-title {
-    font-family: 'Syne', sans-serif; font-weight: 800;
-    font-size: clamp(1.8rem, 3vw, 2.8rem); color: var(--white);
-    letter-spacing: -0.02em; line-height: 1.15;
-  }
-  .section-title span { color: var(--green); }
-  .section-sub { color: var(--muted); font-size: 1rem; line-height: 1.7; max-width: 520px; margin-top: 0.8rem; }
-  .container { max-width: 1200px; margin: 0 auto; }
+/* ═══════════════════════════════════════
+   SECTION BASE
+═══════════════════════════════════════ */
+section{padding:clamp(3rem,7vw,5.5rem) clamp(1rem,5vw,3.5rem);position:relative;}
+.container{max-width:1200px;margin:0 auto;}
+.section-label{
+  display:inline-flex;align-items:center;gap:0.45rem;
+  color:var(--green);margin-bottom:0.7rem;
+}
+.section-label::before{content:'';width:20px;height:1.5px;background:var(--green);}
+.section-title{color:var(--heading);}
+.section-title span{color:var(--green);}
+.section-sub{color:var(--muted);max-width:500px;margin-top:0.65rem;}
 
-  /* ─── MARQUEE ─── */
-  .marquee-wrap {
-    background: var(--bg2); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
-    padding: 1.1rem 0; overflow: hidden;
-  }
-  .marquee-track {
-    display: flex; gap: 3rem;
-    animation: marquee 20s linear infinite;
-    width: max-content;
-  }
-  @keyframes marquee { from{transform:translateX(0);} to{transform:translateX(-50%);} }
-  .marquee-item {
-    display: flex; align-items: center; gap: 0.7rem;
-    font-family: 'Syne', sans-serif; font-weight: 700;
-    font-size: 0.85rem; letter-spacing: 0.08em; color: var(--muted);
-    white-space: nowrap;
-  }
-  .marquee-item span { color: var(--green); font-size: 1rem; }
+/* ═══════════════════════════════════════
+   MARQUEE
+═══════════════════════════════════════ */
+.marquee-wrap{
+  background:var(--bg2);border-top:1px solid var(--border);border-bottom:1px solid var(--border);
+  padding:0.85rem 0;overflow:hidden;
+}
+.marquee-track{display:flex;gap:2.4rem;animation:marquee 22s linear infinite;width:max-content;}
+@keyframes marquee{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+.marquee-item{
+  display:flex;align-items:center;gap:0.55rem;
+  font-family:'Syne',sans-serif;font-weight:700;white-space:nowrap;color:var(--muted);
+}
+.marquee-item span{color:var(--green);font-size:0.9rem;}
 
-  /* ─── PRODUCTS ─── */
-  .products { background: var(--bg); }
-  .products-header {
-    display: flex; align-items: flex-end; justify-content: space-between;
-    margin-bottom: 3.5rem; flex-wrap: wrap; gap: 1.5rem;
-  }
-  .filter-tabs {
-    display: flex; gap: 0.5rem; flex-wrap: wrap;
-  }
-  .tab {
-    padding: 0.5rem 1.2rem; border-radius: 99px;
-    border: 1px solid var(--border);
-    font-size: 0.82rem; font-weight: 500; color: var(--muted);
-    background: transparent; cursor: none;
-    transition: all 0.2s;
-  }
-  .tab.active, .tab:hover {
-    background: var(--green); color: var(--bg);
-    border-color: var(--green); font-weight: 700;
-  }
-  .products-grid {
-    display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
-    gap: 1.5rem;
-  }
-  .product-card {
-    background: var(--card); border: 1px solid var(--border);
-    border-radius: 18px; overflow: hidden;
-    transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
-    position: relative; group: true;
-  }
-  .product-card:hover {
-    transform: translateY(-6px);
-    box-shadow: 0 20px 60px rgba(0,230,118,0.1);
-    border-color: var(--border2);
-  }
-  .product-img {
-    height: 220px;
-    background: var(--bg3);
-    display: flex; align-items: center; justify-content: center;
-    position: relative; overflow: hidden;
-  }
-  .product-img img {
-    width: 100%; height: 100%; object-fit: cover;
-    transition: transform 0.5s ease;
-    filter: brightness(0.88) saturate(1.1);
-  }
-  .product-card:hover .product-img img { transform: scale(1.07); }
-  .product-img::after {
-    content: ''; position: absolute; inset: 0;
-    background: linear-gradient(to top, rgba(8,15,10,0.75) 0%, transparent 55%);
-    z-index: 1;
-  }
-  .product-badge { z-index: 2; }
-  .product-badge {
-    position: absolute; top: 12px; left: 12px;
-    background: var(--green); color: var(--bg);
-    font-family: 'Syne', sans-serif; font-weight: 700;
-    font-size: 0.7rem; letter-spacing: 0.06em;
-    padding: 0.25rem 0.65rem; border-radius: 99px;
-    z-index: 1;
-  }
-  .product-badge.sale { background: #ff5252; color: #fff; }
-  .product-body { padding: 1.4rem; }
-  .product-cat {
-    font-size: 0.73rem; color: var(--green); font-weight: 600;
-    letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0.4rem;
-  }
-  .product-name {
-    font-family: 'Syne', sans-serif; font-weight: 700; font-size: 1rem;
-    color: var(--white); margin-bottom: 0.5rem; line-height: 1.3;
-  }
-  .product-desc { font-size: 0.82rem; color: var(--muted); line-height: 1.6; margin-bottom: 1.2rem; }
-  .product-footer { display: flex; align-items: center; justify-content: space-between; }
-  .product-price {
-    font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1.25rem;
-    color: var(--green);
-  }
-  .product-price .old {
-    font-size: 0.8rem; color: var(--muted); text-decoration: line-through;
-    display: block; font-weight: 400; margin-bottom: -2px;
-  }
-  .product-btn {
-    width: 38px; height: 38px; border-radius: 10px;
-    background: rgba(0,230,118,0.12); border: 1px solid var(--border2);
-    color: var(--green); font-size: 1.2rem;
-    display: flex; align-items: center; justify-content: center;
-    cursor: none; transition: background 0.2s, transform 0.15s;
-  }
-  .product-btn:hover { background: var(--green); color: var(--bg); transform: scale(1.1); }
+/* ═══════════════════════════════════════
+   CATEGORIES
+═══════════════════════════════════════ */
+.categories-section{background:var(--bg2);border-top:1px solid var(--border);border-bottom:1px solid var(--border);}
+.categories-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  grid-template-rows:230px 230px;
+  gap:0.85rem;
+}
+.cat-large{grid-column:span 2;}
+.cat-card{
+  border-radius:15px;overflow:hidden;position:relative;cursor:none;
+  background:var(--card);border:1px solid var(--border);
+  transition:transform .32s,box-shadow .32s,border-color .32s;
+}
+.cat-card:hover{transform:translateY(-4px) scale(1.01);box-shadow:0 16px 44px rgba(var(--a),.11);border-color:var(--border2);}
+.cat-card img{width:100%;height:100%;object-fit:cover;transition:transform .48s,filter .36s;filter:var(--imgbri2);}
+.cat-card:hover img{transform:scale(1.07);filter:var(--imgbri3);}
+.cat-overlay{
+  position:absolute;inset:0;
+  display:flex;flex-direction:column;justify-content:flex-end;
+  padding:clamp(0.8rem,2vw,1.4rem);
+  background:linear-gradient(to top,rgba(0,0,0,.78) 0%,rgba(0,0,0,.07) 50%,transparent 100%);
+  z-index:1;transition:background .32s;
+}
+.cat-card:hover .cat-overlay{background:linear-gradient(to top,rgba(0,42,16,.86) 0%,rgba(0,22,8,.16) 50%,transparent 100%);}
+.cat-tag{color:var(--green);margin-bottom:0.22rem;}
+.cat-name{font-family:'Syne',sans-serif;font-weight:800;font-size:clamp(0.85rem,2vw,1.15rem);color:#fff;line-height:1.22;margin-bottom:0.28rem;}
+.cat-large .cat-name{font-size:clamp(0.95rem,2.6vw,1.4rem);}
+.cat-count{color:rgba(255,255,255,.48);transition:color .28s;}
+.cat-card:hover .cat-count{color:var(--green);}
 
-  /* ─── WHY US ─── */
-  .why { background: var(--bg2); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
-  .why-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; }
-  .why-visual {
-    position: relative; display: flex; align-items: center; justify-content: center;
-  }
-  .why-hex-grid {
-    display: grid; grid-template-columns: repeat(3, 110px);
-    gap: 1rem; position: relative;
-  }
-  .hex-card {
-    background: var(--card); border: 1px solid var(--border);
-    border-radius: 16px; padding: 1.5rem 1rem;
-    display: flex; flex-direction: column; align-items: center;
-    gap: 0.6rem; text-align: center;
-    transition: all 0.3s;
-  }
-  .hex-card:hover { border-color: var(--green); box-shadow: 0 0 24px rgba(0,230,118,0.15); transform: translateY(-4px); }
-  .hex-card .hc-icon { font-size: 2rem; }
-  .hex-card .hc-label { font-size: 0.72rem; font-weight: 600; color: var(--muted); letter-spacing: 0.05em; }
-  .hex-card.featured { background: linear-gradient(135deg, var(--green-dark), #004d14); border-color: var(--green); }
-  .hex-card.featured .hc-label { color: rgba(255,255,255,0.8); }
+/* ═══════════════════════════════════════
+   PRODUCTS
+═══════════════════════════════════════ */
+.products{background:var(--bg);}
+.products-header{
+  display:flex;align-items:flex-end;justify-content:space-between;
+  margin-bottom:clamp(1.6rem,3.5vw,2.8rem);flex-wrap:wrap;gap:1rem;
+}
+.filter-tabs{display:flex;gap:0.4rem;flex-wrap:wrap;}
+.tab{
+  padding:0.38rem 0.9rem;border-radius:99px;
+  border:1px solid var(--border);color:var(--muted);
+  background:transparent;cursor:none;transition:all .2s;
+}
+.tab.active,.tab:hover{background:var(--green);color:#060e08;border-color:var(--green);font-weight:700;}
+.products-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:1.1rem;}
+.product-card{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:15px;overflow:hidden;
+  transition:transform .28s,box-shadow .28s,border-color .28s;
+}
+.product-card:hover{transform:translateY(-5px);box-shadow:0 16px 44px rgba(var(--a),.09);border-color:var(--border2);}
+.product-img{
+  height:clamp(150px,20vw,200px);background:var(--bg3);
+  display:flex;align-items:center;justify-content:center;
+  position:relative;overflow:hidden;
+}
+.product-img img{width:100%;height:100%;object-fit:cover;transition:transform .48s;filter:var(--imgbri);}
+.product-card:hover .product-img img{transform:scale(1.06);}
+.product-img::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(to top,rgba(8,15,10,.68) 0%,transparent 50%);z-index:1;
+}
+[data-theme="light"] .product-img::after{background:linear-gradient(to top,rgba(243,250,245,.45) 0%,transparent 50%);}
+.product-badge{position:absolute;top:9px;left:9px;z-index:2;background:var(--green);color:#060e08;font-family:'Syne',sans-serif;font-weight:700;font-size:0.62rem;letter-spacing:0.06em;padding:0.2rem 0.55rem;border-radius:99px;}
+.product-badge.sale{background:#f44336;color:#fff;}
+.product-body{padding:clamp(0.85rem,2vw,1.2rem);}
+.product-cat{color:var(--green);margin-bottom:0.28rem;}
+.product-name{color:var(--heading);margin-bottom:0.35rem;}
+.product-desc{color:var(--muted);margin-bottom:0.9rem;}
+.product-footer{display:flex;align-items:center;justify-content:space-between;}
+.product-price{color:var(--green);}
+.product-price .old{font-size:0.72rem;color:var(--muted);text-decoration:line-through;display:block;font-weight:400;font-family:'DM Sans',sans-serif;}
+.product-btn{
+  width:34px;height:34px;border-radius:8px;flex-shrink:0;
+  background:rgba(var(--a),.09);border:1px solid var(--border2);
+  color:var(--green);font-size:1.05rem;
+  display:flex;align-items:center;justify-content:center;
+  cursor:none;transition:background .2s,transform .14s;
+}
+.product-btn:hover{background:var(--green);color:#060e08;transform:scale(1.1);}
 
-  .features-list { display: flex; flex-direction: column; gap: 1.8rem; margin-top: 2.5rem; }
-  .feature-item { display: flex; gap: 1.2rem; align-items: flex-start; }
-  .feature-icon {
-    width: 48px; height: 48px; border-radius: 12px; flex-shrink: 0;
-    background: rgba(0,230,118,0.1); border: 1px solid var(--border2);
-    display: flex; align-items: center; justify-content: center; font-size: 1.4rem;
-  }
-  .feature-text h4 {
-    font-family: 'Syne', sans-serif; font-weight: 700; font-size: 1rem;
-    color: var(--white); margin-bottom: 0.3rem;
-  }
-  .feature-text p { font-size: 0.88rem; color: var(--muted); line-height: 1.6; }
+/* ═══════════════════════════════════════
+   WHY US
+═══════════════════════════════════════ */
+.why{background:var(--bg2);border-top:1px solid var(--border);border-bottom:1px solid var(--border);}
+.why-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,5vw,4.5rem);align-items:center;}
+.hex-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0.8rem;}
+.hex-card{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:13px;padding:clamp(0.85rem,2vw,1.3rem) 0.75rem;
+  display:flex;flex-direction:column;align-items:center;gap:0.45rem;
+  text-align:center;transition:all .28s;
+}
+.hex-card:hover{border-color:var(--green);box-shadow:0 0 18px rgba(var(--a),.12);transform:translateY(-3px);}
+.hex-card .hc-icon{font-size:clamp(1.2rem,2.5vw,1.8rem);}
+.hex-card .hc-label{color:var(--muted);}
+.hex-card.featured{background:linear-gradient(135deg,var(--green-dark),#005018);border-color:var(--green);}
+.hex-card.featured .hc-label{color:rgba(255,255,255,.76);}
+.features-list{display:flex;flex-direction:column;gap:clamp(1rem,2.5vw,1.5rem);margin-top:clamp(1.2rem,2.5vw,2rem);}
+.feature-item{display:flex;gap:0.9rem;align-items:flex-start;}
+.feature-icon{
+  width:42px;height:42px;border-radius:10px;flex-shrink:0;
+  background:rgba(var(--a),.09);border:1px solid var(--border2);
+  display:flex;align-items:center;justify-content:center;
+  font-size:clamp(0.95rem,2.2vw,1.25rem);
+}
+.feature-text h4{font-family:'Syne',sans-serif;font-weight:700;font-size:clamp(0.84rem,1.6vw,0.96rem);color:var(--heading);margin-bottom:0.22rem;}
+.feature-text p{color:var(--muted);}
 
-  /* ─── BRANDS ─── */
-  .brands { background: var(--bg); }
-  .brands-grid {
-    display: grid; grid-template-columns: repeat(6, 1fr);
-    gap: 1rem; margin-top: 3rem;
-  }
-  .brand-tile {
-    background: var(--card); border: 1px solid var(--border);
-    border-radius: 14px; padding: 1.5rem 1rem;
-    display: flex; flex-direction: column; align-items: center; gap: 0.6rem;
-    font-family: 'Syne', sans-serif; font-weight: 700;
-    font-size: 0.88rem; color: var(--muted);
-    transition: all 0.25s; cursor: none;
-  }
-  .brand-tile .b-icon { font-size: 2rem; }
-  .brand-tile:hover { border-color: var(--border2); color: var(--white); transform: translateY(-3px); }
+/* ═══════════════════════════════════════
+   BRANDS
+═══════════════════════════════════════ */
+.brands{background:var(--bg);}
+.brands-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:0.8rem;margin-top:clamp(1.6rem,3.5vw,2.8rem);}
+.brand-tile{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:12px;padding:clamp(0.9rem,2vw,1.3rem) 0.7rem;
+  display:flex;flex-direction:column;align-items:center;gap:0.45rem;
+  font-family:'Syne',sans-serif;font-weight:700;
+  font-size:clamp(0.68rem,1.3vw,0.82rem);color:var(--muted);
+  transition:all .22s;cursor:none;
+}
+.brand-tile .b-icon{font-size:clamp(1.3rem,2.5vw,1.8rem);}
+.brand-tile:hover{border-color:var(--border2);color:var(--heading);transform:translateY(-3px);}
 
-  /* ─── TESTIMONIALS ─── */
-  .testimonials { background: var(--bg2); border-top: 1px solid var(--border); }
-  .testimonials-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 3.5rem; }
-  .testi-card {
-    background: var(--card); border: 1px solid var(--border);
-    border-radius: 18px; padding: 2rem;
-    transition: border-color 0.3s, transform 0.3s;
-  }
-  .testi-card:hover { border-color: var(--border2); transform: translateY(-4px); }
-  .testi-stars { color: var(--green); font-size: 0.9rem; margin-bottom: 1rem; letter-spacing: 3px; }
-  .testi-text { font-size: 0.92rem; color: var(--text); line-height: 1.7; margin-bottom: 1.5rem; font-style: italic; }
-  .testi-author { display: flex; align-items: center; gap: 0.8rem; }
-  .testi-avatar {
-    width: 42px; height: 42px; border-radius: 50%;
-    background: linear-gradient(135deg, var(--green-dark), var(--green));
-    display: flex; align-items: center; justify-content: center;
-    font-weight: 700; font-size: 1rem; color: var(--bg); flex-shrink: 0;
-  }
-  .testi-name { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 0.9rem; color: var(--white); }
-  .testi-loc { font-size: 0.78rem; color: var(--muted); }
+/* ═══════════════════════════════════════
+   TESTIMONIALS
+═══════════════════════════════════════ */
+.testimonials{background:var(--bg2);border-top:1px solid var(--border);}
+.testimonials-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.1rem;margin-top:clamp(1.8rem,3.5vw,3rem);}
+.testi-card{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:15px;padding:clamp(1.1rem,2.5vw,1.7rem);
+  transition:border-color .28s,transform .28s;
+}
+.testi-card:hover{border-color:var(--border2);transform:translateY(-4px);}
+.testi-stars{color:var(--green);font-size:0.85rem;margin-bottom:0.8rem;letter-spacing:3px;}
+.testi-text{color:var(--text);line-height:1.7;margin-bottom:1.2rem;font-style:italic;}
+.testi-author{display:flex;align-items:center;gap:0.7rem;}
+.testi-avatar{
+  width:38px;height:38px;border-radius:50%;flex-shrink:0;
+  background:linear-gradient(135deg,var(--green-dark),var(--green));
+  display:flex;align-items:center;justify-content:center;
+  font-weight:700;font-size:0.9rem;color:#060e08;
+}
+.testi-name{font-family:'Syne',sans-serif;font-weight:700;font-size:0.86rem;color:var(--heading);}
+.testi-loc{font-size:0.73rem;color:var(--muted);}
 
-  /* ─── CTA ─── */
-  .cta-section {
-    padding: 5rem 4rem;
-    background: var(--bg);
-    position: relative; overflow: hidden;
-  }
-  .cta-inner {
-    max-width: 1200px; margin: 0 auto;
-    background: linear-gradient(135deg, var(--bg3) 0%, var(--card2) 100%);
-    border: 1px solid var(--border2);
-    border-radius: 28px; padding: 4rem;
-    display: grid; grid-template-columns: 1fr auto;
-    gap: 3rem; align-items: center;
-    position: relative; overflow: hidden;
-  }
-  .cta-inner::before {
-    content: ''; position: absolute;
-    width: 500px; height: 500px; border-radius: 50%;
-    background: radial-gradient(circle, rgba(0,230,118,0.1), transparent 70%);
-    right: -100px; top: -100px; pointer-events: none;
-  }
-  .cta-tag {
-    font-size: 0.75rem; font-weight: 600; letter-spacing: 0.1em;
-    color: var(--green); text-transform: uppercase; margin-bottom: 1rem;
-  }
-  .cta-title {
-    font-family: 'Syne', sans-serif; font-weight: 800;
-    font-size: clamp(1.6rem, 2.5vw, 2.4rem); color: var(--white);
-    line-height: 1.15; margin-bottom: 1rem;
-  }
-  .cta-title span { color: var(--green); }
-  .cta-sub { color: var(--muted); font-size: 0.95rem; line-height: 1.65; }
-  .cta-actions { display: flex; flex-direction: column; gap: 1rem; align-items: flex-start; }
-  .cta-phone {
-    font-family: 'Syne', sans-serif; font-weight: 800;
-    font-size: 1.8rem; color: var(--green); letter-spacing: -0.02em;
-    text-decoration: none;
-  }
-  .cta-addr { font-size: 0.85rem; color: var(--muted); line-height: 1.6; }
-  .cta-addr strong { color: var(--text); }
+/* ═══════════════════════════════════════
+   CTA / CONTACT
+═══════════════════════════════════════ */
+.cta-section{padding:clamp(2.5rem,6vw,4.5rem) clamp(1rem,5vw,3.5rem);background:var(--bg);}
+.cta-inner{
+  max-width:1200px;margin:0 auto;
+  background:linear-gradient(135deg,var(--bg3),var(--card2));
+  border:1px solid var(--border2);border-radius:22px;
+  padding:clamp(1.8rem,4.5vw,3.5rem);
+  display:grid;grid-template-columns:1fr auto;
+  gap:clamp(1.5rem,3.5vw,2.8rem);align-items:center;
+  position:relative;overflow:hidden;
+}
+.cta-inner::before{
+  content:'';position:absolute;
+  width:360px;height:360px;border-radius:50%;
+  background:radial-gradient(circle,rgba(var(--a),.08),transparent 70%);
+  right:-70px;top:-70px;pointer-events:none;
+}
+.cta-tag{color:var(--green);margin-bottom:0.75rem;}
+.cta-title{color:var(--heading);margin-bottom:0.85rem;}
+.cta-title span{color:var(--green);}
+.cta-sub{color:var(--muted);}
+.cta-actions{display:flex;flex-direction:column;gap:0.85rem;align-items:flex-start;}
+.cta-phone{color:var(--green);display:block;}
+.cta-addr{color:var(--muted);line-height:1.62;}
+.cta-addr strong{color:var(--text);}
 
-  /* ─── FOOTER ─── */
-  footer {
-    background: var(--bg2); border-top: 1px solid var(--border);
-    padding: 4rem 4rem 2.5rem;
-  }
-  .footer-grid {
-    display: grid; grid-template-columns: 2fr 1fr 1fr 1fr;
-    gap: 3rem; max-width: 1200px; margin: 0 auto;
-    margin-bottom: 3rem;
-  }
-  .footer-brand p { font-size: 0.88rem; color: var(--muted); line-height: 1.7; margin-top: 1rem; max-width: 280px; }
-  .footer-social { display: flex; gap: 0.7rem; margin-top: 1.5rem; }
-  .social-btn {
-    width: 38px; height: 38px; border-radius: 10px;
-    background: var(--card); border: 1px solid var(--border);
-    display: flex; align-items: center; justify-content: center;
-    font-size: 1rem; cursor: none; transition: all 0.2s;
-  }
-  .social-btn:hover { border-color: var(--green); color: var(--green); transform: translateY(-2px); }
-  .footer-col h5 {
-    font-family: 'Syne', sans-serif; font-weight: 700; font-size: 0.9rem;
-    color: var(--white); letter-spacing: 0.04em; margin-bottom: 1.2rem;
-  }
-  .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 0.65rem; }
-  .footer-col ul a {
-    font-size: 0.85rem; color: var(--muted); text-decoration: none;
-    transition: color 0.2s;
-  }
-  .footer-col ul a:hover { color: var(--green); }
-  .footer-bottom {
-    max-width: 1200px; margin: 0 auto;
-    display: flex; justify-content: space-between; align-items: center;
-    border-top: 1px solid var(--border); padding-top: 2rem;
-    flex-wrap: wrap; gap: 1rem;
-  }
-  .footer-bottom p { font-size: 0.8rem; color: var(--muted); }
-  .footer-bottom .made { color: var(--green); font-weight: 600; }
+/* ═══════════════════════════════════════
+   FOOTER
+═══════════════════════════════════════ */
+footer{
+  background:var(--bg2);border-top:1px solid var(--border);
+  padding:clamp(2.2rem,5.5vw,3.8rem) clamp(1rem,5vw,3.5rem) clamp(1.3rem,3.5vw,2.2rem);
+}
+.footer-grid{
+  display:grid;grid-template-columns:2fr 1fr 1fr 1fr;
+  gap:clamp(1.3rem,3.5vw,2.8rem);max-width:1200px;margin:0 auto 2.2rem;
+}
+.footer-brand p{color:var(--muted);margin-top:0.85rem;max-width:260px;}
+.footer-social{display:flex;gap:0.55rem;margin-top:1.3rem;}
+.social-btn{
+  width:34px;height:34px;border-radius:8px;
+  background:var(--card);border:1px solid var(--border);
+  display:flex;align-items:center;justify-content:center;
+  font-size:0.9rem;cursor:none;transition:all .2s;
+}
+.social-btn:hover{border-color:var(--green);transform:translateY(-2px);}
+.footer-col h5{font-family:'Syne',sans-serif;font-weight:700;font-size:0.86rem;color:var(--heading);letter-spacing:0.04em;margin-bottom:1rem;}
+.footer-col ul{list-style:none;display:flex;flex-direction:column;gap:0.55rem;}
+.footer-col ul a{color:var(--muted);transition:color .2s;}
+.footer-col ul a:hover{color:var(--green);}
+.footer-bottom{
+  max-width:1200px;margin:0 auto;
+  display:flex;justify-content:space-between;align-items:center;
+  border-top:1px solid var(--border);padding-top:1.6rem;
+  flex-wrap:wrap;gap:0.7rem;
+}
+.footer-bottom p{color:var(--muted);}
+.footer-bottom .made{color:var(--green);font-weight:600;}
 
-  /* ─── CATEGORIES ─── */
-  .categories-section { background: var(--bg2); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
-  .categories-grid {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    grid-template-rows: 260px 260px;
-    gap: 1rem;
-  }
-  .cat-large { grid-column: span 2; }
-  .cat-card {
-    border-radius: 18px; overflow: hidden;
-    position: relative; cursor: none;
-    background: var(--card); border: 1px solid var(--border);
-    transition: transform 0.35s, box-shadow 0.35s, border-color 0.35s;
-  }
-  .cat-card:hover {
-    transform: translateY(-5px) scale(1.01);
-    box-shadow: 0 20px 60px rgba(0,230,118,0.13);
-    border-color: var(--border2);
-  }
-  .cat-card img {
-    width: 100%; height: 100%; object-fit: cover;
-    transition: transform 0.5s ease, filter 0.4s;
-    filter: brightness(0.55) saturate(1.1);
-  }
-  .cat-card:hover img { transform: scale(1.08); filter: brightness(0.45) saturate(1.3); }
-  .cat-overlay {
-    position: absolute; inset: 0;
-    display: flex; flex-direction: column; justify-content: flex-end;
-    padding: 1.6rem;
-    background: linear-gradient(to top, rgba(0,0,0,0.82) 0%, rgba(0,0,0,0.1) 55%, transparent 100%);
-    z-index: 1;
-    transition: background 0.35s;
-  }
-  .cat-card:hover .cat-overlay {
-    background: linear-gradient(to top, rgba(0,50,20,0.88) 0%, rgba(0,30,10,0.2) 55%, transparent 100%);
-  }
-  .cat-tag {
-    font-size: 0.7rem; font-weight: 700; letter-spacing: 0.1em;
-    text-transform: uppercase; color: var(--green); margin-bottom: 0.3rem;
-  }
-  .cat-name {
-    font-family: 'Syne', sans-serif; font-weight: 800;
-    font-size: 1.25rem; color: var(--white); line-height: 1.2; margin-bottom: 0.4rem;
-  }
-  .cat-large .cat-name { font-size: 1.6rem; }
-  .cat-count {
-    font-size: 0.8rem; color: rgba(255,255,255,0.55); font-weight: 500;
-    transition: color 0.3s;
-  }
-  .cat-card:hover .cat-count { color: var(--green); }
+/* ═══════════════════════════════════════
+   SCROLL REVEAL
+═══════════════════════════════════════ */
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .56s ease,transform .56s ease;}
+.reveal.visible{opacity:1;transform:translateY(0);}
 
-
-  .reveal {
-    opacity: 0; transform: translateY(30px);
-    transition: opacity 0.6s ease, transform 0.6s ease;
-  }
-  .reveal.visible { opacity: 1; transform: translateY(0); }
-
-  /* ─── RESPONSIVE ─── */
-  @media (max-width: 900px) {
-    nav { padding: 1rem 1.5rem; }
-    nav ul { display: none; }
-    section { padding: 4rem 1.5rem; }
-    .hero { padding: 6rem 1.5rem 3rem; }
-    .hero-content { grid-template-columns: 1fr; gap: 3rem; }
-    .hero-visual { display: none; }
-    .why-grid { grid-template-columns: 1fr; }
-    .why-visual { display: none; }
-    .categories-grid { grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
-    .cat-large { grid-column: span 2; height: 220px; }
-    .cat-card { height: 180px; }
-    .brands-grid { grid-template-columns: repeat(3, 1fr); }
-    .testimonials-grid { grid-template-columns: 1fr; }
-    .footer-grid { grid-template-columns: 1fr 1fr; }
-    .cta-inner { grid-template-columns: 1fr; padding: 2.5rem; }
-    .cta-section { padding: 3rem 1.5rem; }
-    footer { padding: 3rem 1.5rem 2rem; }
-  }
+/* ═══════════════════════════════════════
+   RESPONSIVE BREAKPOINTS
+═══════════════════════════════════════ */
+@media(max-width:920px){
+  nav ul{display:none;}
+  .hero-content{grid-template-columns:1fr;}
+  .hero-visual{display:none;}
+  .why-grid{grid-template-columns:1fr;}
+  .why-visual{display:none;}
+  .categories-grid{grid-template-columns:1fr 1fr;grid-template-rows:auto;}
+  .cat-large{grid-column:span 2;height:190px;}
+  .cat-card{height:168px;}
+  .brands-grid{grid-template-columns:repeat(3,1fr);}
+  .testimonials-grid{grid-template-columns:1fr;}
+  .footer-grid{grid-template-columns:1fr 1fr;}
+  .cta-inner{grid-template-columns:1fr;}
+  .products-grid{grid-template-columns:repeat(auto-fill,minmax(200px,1fr));}
+}
+@media(max-width:540px){
+  .categories-grid{grid-template-columns:1fr;}
+  .cat-large{grid-column:span 1;height:170px;}
+  .cat-card{height:165px;}
+  .brands-grid{grid-template-columns:repeat(2,1fr);}
+  .footer-grid{grid-template-columns:1fr;}
+  .products-grid{grid-template-columns:1fr 1fr;}
+  .cta-inner{padding:1.5rem;}
+  .hero-stats{gap:1.1rem;}
+  .filter-tabs{gap:0.3rem;}
+  .tab{padding:0.32rem 0.72rem;}
+}
+@media(max-width:380px){
+  .products-grid{grid-template-columns:1fr;}
+}
 </style>
 </head>
 <body>
 
-<!-- Cursor -->
 <div class="cursor" id="cursor"></div>
 <div class="cursor-ring" id="cursorRing"></div>
 
-<!-- NAV -->
+<!-- ══════ NAV ══════ -->
 <nav>
   <a href="#" class="nav-logo">
     <div class="logo-icon">⚡</div>
-    <div class="logo-text">
-      Chaudhary <span>Electronics</span>
-    </div>
+    <div class="logo-txt f-logo">Chaudhary <span>Electronics</span></div>
   </a>
   <ul>
-    <li><a href="#products">Products</a></li>
-    <li><a href="#why">Why Us</a></li>
-    <li><a href="#brands">Brands</a></li>
-    <li><a href="#reviews">Reviews</a></li>
-    <li><a href="#contact">Contact</a></li>
+    <li><a href="#products"  class="f-nav">Products</a></li>
+    <li><a href="#why"       class="f-nav">Why Us</a></li>
+    <li><a href="#brands"    class="f-nav">Brands</a></li>
+    <li><a href="#reviews"   class="f-nav">Reviews</a></li>
+    <li><a href="#contact"   class="f-nav">Contact</a></li>
   </ul>
-  <button class="nav-cta" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Visit Store</button>
+  <div class="nav-right">
+    <!-- Light / Dark Toggle -->
+    <button class="theme-toggle" id="themeToggle" aria-label="Toggle light/dark mode" title="Switch theme">
+      <div class="toggle-knob">
+        <span class="toggle-icon-dark">🌙</span>
+        <span class="toggle-icon-light">☀️</span>
+      </div>
+    </button>
+    <button class="nav-cta" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Visit Store</button>
+  </div>
 </nav>
 
-<!-- HERO -->
+<!-- ══════ HERO ══════ -->
 <section class="hero" id="home">
   <div class="hero-bg"></div>
   <div class="hero-grid"></div>
   <div class="hero-content">
     <div class="hero-left">
-      <div class="hero-badge">Pakistan's Trusted Home Appliance Store</div>
-      <h1 class="hero-title">
-        Power Your<br>Home With
+      <div class="hero-badge f-badge">Pakistan's Trusted Home Appliance Store</div>
+      <h1 class="hero-title f-hero">
+        Power Your Home With
         <span class="accent">Premium Electronics</span>
       </h1>
-      <p class="hero-desc">From energy-efficient fans to high-performance refrigerators — Chaudhary Electronics & Fan House brings you the best appliances at the best prices.</p>
+      <p class="hero-desc f-body">From energy-efficient fans to high-performance refrigerators — Chaudhary Electronics & Fan House brings you the best appliances at the best prices.</p>
       <div class="hero-actions">
         <a href="#products" class="btn-primary">Shop Now →</a>
-        <a href="#contact" class="btn-outline">Find Us</a>
+        <a href="#contact"  class="btn-outline">Find Us</a>
       </div>
       <div class="hero-stats">
-        <div class="stat">
-          <div class="stat-num">15+</div>
-          <div class="stat-label">Years in Business</div>
-        </div>
-        <div class="stat">
-          <div class="stat-num">5K+</div>
-          <div class="stat-label">Happy Customers</div>
-        </div>
-        <div class="stat">
-          <div class="stat-num">200+</div>
-          <div class="stat-label">Products Available</div>
-        </div>
+        <div class="stat"><div class="f-stat accent">15+</div><div class="stat-label f-small">Years in Business</div></div>
+        <div class="stat"><div class="f-stat accent">5K+</div><div class="stat-label f-small">Happy Customers</div></div>
+        <div class="stat"><div class="f-stat accent">200+</div><div class="stat-label f-small">Products</div></div>
       </div>
     </div>
     <div class="hero-visual">
@@ -673,227 +628,217 @@
       </div>
       <div class="float-card float-card-1">
         <div class="fc-icon">🌀</div>
-        <div>
-          <div class="fc-val">200+ Models</div>
-          <div style="font-size:0.72rem;color:var(--muted)">Fans & Coolers</div>
-        </div>
+        <div><div class="fc-val">200+ Models</div><div class="fc-sub">Fans & Coolers</div></div>
       </div>
       <div class="float-card float-card-2">
         <div class="fc-icon">❄️</div>
-        <div>
-          <div class="fc-val">Top Brands</div>
-          <div style="font-size:0.72rem;color:var(--muted)">ACs & Fridges</div>
-        </div>
+        <div><div class="fc-val">Top Brands</div><div class="fc-sub">ACs & Fridges</div></div>
       </div>
       <div class="float-card float-card-3">
         <div class="fc-icon">⭐</div>
-        <div>
-          <div class="fc-val">4.9 / 5 Rating</div>
-          <div style="font-size:0.72rem;color:var(--muted)">Customer Reviews</div>
-        </div>
+        <div><div class="fc-val">4.9 / 5 Rating</div><div class="fc-sub">Customer Reviews</div></div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- MARQUEE -->
+<!-- ══════ MARQUEE ══════ -->
 <div class="marquee-wrap">
   <div class="marquee-track" id="marqueeTrack"></div>
 </div>
 
-<!-- CATEGORIES -->
+<!-- ══════ CATEGORIES ══════ -->
 <section class="categories-section" id="categories">
   <div class="container">
-    <div class="reveal" style="text-align:center; margin-bottom:3rem;">
-      <div class="section-label" style="justify-content:center;">Browse by Category</div>
-      <h2 class="section-title">Everything for Your <span>Home</span></h2>
+    <div class="reveal" style="text-align:center;margin-bottom:clamp(1.4rem,3vw,2.4rem);">
+      <div class="section-label f-label" style="justify-content:center;">Browse by Category</div>
+      <h2 class="section-title f-section">Everything for Your <span>Home</span></h2>
     </div>
     <div class="categories-grid reveal">
       <div class="cat-card cat-large" onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})">
         <img src="https://images.unsplash.com/photo-1583840908130-fc8c1f9c5e44?w=800&q=80&auto=format&fit=crop" alt="Air Conditioners" loading="lazy"/>
         <div class="cat-overlay">
-          <div class="cat-tag">Climate Control</div>
+          <div class="cat-tag f-label">Climate Control</div>
           <div class="cat-name">Air Conditioners</div>
-          <div class="cat-count">12+ Models</div>
+          <div class="cat-count f-small">12+ Models</div>
         </div>
       </div>
       <div class="cat-card" onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})">
         <img src="https://images.unsplash.com/photo-1584568694244-14fbdf83bd30?w=600&q=80&auto=format&fit=crop" alt="Ceiling Fans" loading="lazy"/>
         <div class="cat-overlay">
-          <div class="cat-tag">Ventilation</div>
+          <div class="cat-tag f-label">Ventilation</div>
           <div class="cat-name">Ceiling Fans</div>
-          <div class="cat-count">30+ Models</div>
+          <div class="cat-count f-small">30+ Models</div>
         </div>
       </div>
       <div class="cat-card" onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})">
         <img src="https://images.unsplash.com/photo-1571175443880-49e1d25b2bc5?w=600&q=80&auto=format&fit=crop" alt="Refrigerators" loading="lazy"/>
         <div class="cat-overlay">
-          <div class="cat-tag">Food Preservation</div>
+          <div class="cat-tag f-label">Food Preservation</div>
           <div class="cat-name">Refrigerators</div>
-          <div class="cat-count">20+ Models</div>
+          <div class="cat-count f-small">20+ Models</div>
         </div>
       </div>
       <div class="cat-card" onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})">
         <img src="https://images.unsplash.com/photo-1626806787461-102c1bfaaea1?w=600&q=80&auto=format&fit=crop" alt="Washing Machines" loading="lazy"/>
         <div class="cat-overlay">
-          <div class="cat-tag">Laundry</div>
+          <div class="cat-tag f-label">Laundry</div>
           <div class="cat-name">Washing Machines</div>
-          <div class="cat-count">15+ Models</div>
+          <div class="cat-count f-small">15+ Models</div>
         </div>
       </div>
       <div class="cat-card" onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})">
         <img src="https://images.unsplash.com/photo-1593359677879-a4bb92f829e1?w=600&q=80&auto=format&fit=crop" alt="LED TVs" loading="lazy"/>
         <div class="cat-overlay">
-          <div class="cat-tag">Entertainment</div>
+          <div class="cat-tag f-label">Entertainment</div>
           <div class="cat-name">LED Smart TVs</div>
-          <div class="cat-count">10+ Models</div>
+          <div class="cat-count f-small">10+ Models</div>
         </div>
       </div>
-      <div class="cat-card cat-large cat-large-bottom" onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})">
+      <div class="cat-card cat-large" onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})">
         <img src="https://images.unsplash.com/photo-1574269909862-7e1d70bb8078?w=800&q=80&auto=format&fit=crop" alt="Kitchen Appliances" loading="lazy"/>
         <div class="cat-overlay">
-          <div class="cat-tag">Kitchen</div>
+          <div class="cat-tag f-label">Kitchen</div>
           <div class="cat-name">Kitchen Appliances</div>
-          <div class="cat-count">25+ Products</div>
+          <div class="cat-count f-small">25+ Products</div>
         </div>
       </div>
     </div>
   </div>
 </section>
+
+<!-- ══════ PRODUCTS ══════ -->
 <section class="products" id="products">
   <div class="container">
     <div class="products-header reveal">
       <div>
-        <div class="section-label">Our Catalogue</div>
-        <h2 class="section-title">Featured <span>Products</span></h2>
-        <p class="section-sub">Top-selling home appliances with warranty and quality guarantee.</p>
+        <div class="section-label f-label">Our Catalogue</div>
+        <h2 class="section-title f-section">Featured <span>Products</span></h2>
+        <p class="section-sub f-body">Top-selling appliances with warranty & quality guarantee.</p>
       </div>
       <div class="filter-tabs">
-        <button class="tab active" onclick="filterProducts('all', this)">All</button>
-        <button class="tab" onclick="filterProducts('fan', this)">Fans</button>
-        <button class="tab" onclick="filterProducts('ac', this)">ACs</button>
-        <button class="tab" onclick="filterProducts('fridge', this)">Fridges</button>
-        <button class="tab" onclick="filterProducts('washing', this)">Washers</button>
-        <button class="tab" onclick="filterProducts('other', this)">Other</button>
+        <button class="tab f-small active" onclick="filterProducts('all',this)">All</button>
+        <button class="tab f-small" onclick="filterProducts('fan',this)">Fans</button>
+        <button class="tab f-small" onclick="filterProducts('ac',this)">ACs</button>
+        <button class="tab f-small" onclick="filterProducts('fridge',this)">Fridges</button>
+        <button class="tab f-small" onclick="filterProducts('washing',this)">Washers</button>
+        <button class="tab f-small" onclick="filterProducts('other',this)">Other</button>
       </div>
     </div>
     <div class="products-grid reveal" id="productsGrid"></div>
   </div>
 </section>
 
-<!-- WHY US -->
+<!-- ══════ WHY US ══════ -->
 <section class="why" id="why">
   <div class="container">
     <div class="why-grid">
       <div class="reveal">
-        <div class="section-label">Why Choose Us</div>
-        <h2 class="section-title">Trusted by <span>Thousands</span> of Families</h2>
-        <p class="section-sub">We've been serving households with reliable, energy-efficient appliances since our founding. Your comfort is our mission.</p>
+        <div class="section-label f-label">Why Choose Us</div>
+        <h2 class="section-title f-section">Trusted by <span>Thousands</span> of Families</h2>
+        <p class="section-sub f-body">Serving households with reliable, energy-efficient appliances for years. Your comfort is our mission.</p>
         <div class="features-list">
           <div class="feature-item">
             <div class="feature-icon">🔒</div>
             <div class="feature-text">
               <h4>Official Warranty on All Products</h4>
-              <p>Every item comes with manufacturer warranty and our own after-sales support for peace of mind.</p>
+              <p class="f-body">Every item carries manufacturer warranty with full after-sales support.</p>
             </div>
           </div>
           <div class="feature-item">
             <div class="feature-icon">🚚</div>
             <div class="feature-text">
               <h4>Free Local Delivery & Installation</h4>
-              <p>We deliver and install your appliance at home, free of charge within the city.</p>
+              <p class="f-body">We deliver and professionally install your appliance at home, free within city.</p>
             </div>
           </div>
           <div class="feature-item">
             <div class="feature-icon">💰</div>
             <div class="feature-text">
               <h4>Competitive Prices & Easy Installments</h4>
-              <p>Best market prices guaranteed. Flexible installment plans available with zero markup.</p>
+              <p class="f-body">Best market prices guaranteed. Flexible zero-markup installment plans available.</p>
             </div>
           </div>
           <div class="feature-item">
             <div class="feature-icon">🛠️</div>
             <div class="feature-text">
               <h4>Expert After-Sales Service</h4>
-              <p>Our trained technicians are just a call away for repairs, maintenance, and servicing.</p>
+              <p class="f-body">Trained technicians just a call away for repairs, maintenance, and servicing.</p>
             </div>
           </div>
         </div>
       </div>
       <div class="why-visual reveal">
-        <div class="why-hex-grid">
-          <div class="hex-card"><div class="hc-icon">🌀</div><div class="hc-label">Ceiling Fans</div></div>
-          <div class="hex-card featured"><div class="hc-icon">⚡</div><div class="hc-label" style="color:#fff">Best Quality</div></div>
-          <div class="hex-card"><div class="hc-icon">❄️</div><div class="hc-label">Air Conditioners</div></div>
-          <div class="hex-card"><div class="hc-icon">🧊</div><div class="hc-label">Refrigerators</div></div>
-          <div class="hex-card"><div class="hc-icon">🫧</div><div class="hc-label">Washing Machines</div></div>
-          <div class="hex-card"><div class="hc-icon">📺</div><div class="hc-label">LED TVs</div></div>
-          <div class="hex-card"><div class="hc-icon">🍳</div><div class="hc-label">Microwaves</div></div>
-          <div class="hex-card"><div class="hc-icon">💡</div><div class="hc-label">LED Lights</div></div>
-          <div class="hex-card featured"><div class="hc-icon">🔧</div><div class="hc-label" style="color:#fff">Free Install</div></div>
+        <div class="hex-grid">
+          <div class="hex-card"><div class="hc-icon">🌀</div><div class="hc-label f-small">Ceiling Fans</div></div>
+          <div class="hex-card featured"><div class="hc-icon">⚡</div><div class="hc-label f-small" style="color:#fff">Best Quality</div></div>
+          <div class="hex-card"><div class="hc-icon">❄️</div><div class="hc-label f-small">Air Conditioners</div></div>
+          <div class="hex-card"><div class="hc-icon">🧊</div><div class="hc-label f-small">Refrigerators</div></div>
+          <div class="hex-card"><div class="hc-icon">🫧</div><div class="hc-label f-small">Washing Machines</div></div>
+          <div class="hex-card"><div class="hc-icon">📺</div><div class="hc-label f-small">LED TVs</div></div>
+          <div class="hex-card"><div class="hc-icon">🍳</div><div class="hc-label f-small">Microwaves</div></div>
+          <div class="hex-card"><div class="hc-icon">💡</div><div class="hc-label f-small">LED Lights</div></div>
+          <div class="hex-card featured"><div class="hc-icon">🔧</div><div class="hc-label f-small" style="color:#fff">Free Install</div></div>
         </div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- BRANDS -->
+<!-- ══════ BRANDS ══════ -->
 <section class="brands" id="brands">
   <div class="container">
-    <div class="reveal" style="text-align:center; margin-bottom:0.5rem;">
-      <div class="section-label" style="justify-content:center;">Top Brands</div>
-      <h2 class="section-title">We Carry <span>Trusted Brands</span></h2>
-      <p class="section-sub" style="margin:0.8rem auto 0; text-align:center;">Only authorized dealers of Pakistan's most loved home appliance brands.</p>
+    <div class="reveal" style="text-align:center;">
+      <div class="section-label f-label" style="justify-content:center;">Top Brands</div>
+      <h2 class="section-title f-section">We Carry <span>Trusted Brands</span></h2>
+      <p class="section-sub f-body" style="margin:0.65rem auto 0;text-align:center;">Authorized dealers of Pakistan's most loved appliance brands.</p>
     </div>
     <div class="brands-grid reveal" id="brandsGrid"></div>
   </div>
 </section>
 
-<!-- TESTIMONIALS -->
+<!-- ══════ TESTIMONIALS ══════ -->
 <section class="testimonials" id="reviews">
   <div class="container">
     <div class="reveal" style="text-align:center;">
-      <div class="section-label" style="justify-content:center;">Customer Reviews</div>
-      <h2 class="section-title">What Our <span>Customers Say</span></h2>
+      <div class="section-label f-label" style="justify-content:center;">Customer Reviews</div>
+      <h2 class="section-title f-section">What Our <span>Customers Say</span></h2>
     </div>
     <div class="testimonials-grid" id="testiGrid"></div>
   </div>
 </section>
 
-<!-- CTA / CONTACT -->
+<!-- ══════ CTA / CONTACT ══════ -->
 <div class="cta-section" id="contact">
   <div class="cta-inner reveal">
     <div>
-      <div class="cta-tag">Visit Us Today</div>
-      <h2 class="cta-title">Ready to Upgrade Your<br><span>Home Appliances?</span></h2>
-      <p class="cta-sub">Walk into our store and let our experts guide you to the perfect appliance. We'll beat any price and throw in free delivery.</p>
+      <div class="cta-tag f-label">Visit Us Today</div>
+      <h2 class="cta-title f-cta">Ready to Upgrade Your<br><span>Home Appliances?</span></h2>
+      <p class="cta-sub f-body">Walk in and let our experts guide you to the perfect appliance. We'll beat any price and include free delivery.</p>
     </div>
     <div class="cta-actions">
       <div>
-        <div style="font-size:0.75rem;color:var(--muted);letter-spacing:0.08em;text-transform:uppercase;margin-bottom:0.4rem;">Call Us Now</div>
-        <a href="tel:+923001234567" class="cta-phone">+92 300 123 4567</a>
+        <div class="f-label" style="color:var(--muted);margin-bottom:0.3rem;">Call Us Now</div>
+        <a href="tel:+923001234567" class="cta-phone f-phone">+92 300 123 4567</a>
       </div>
-      <div class="cta-addr">
+      <div class="cta-addr f-small">
         <strong>Chaudhary Electronics & Fan House</strong><br>
-        Main Bazar, Near Jamia Masjid<br>
-        Pakistan 🇵🇰
+        Main Bazar, Near Jamia Masjid<br>Pakistan 🇵🇰
       </div>
-      <a href="https://wa.me/923001234567" class="btn-primary" style="display:inline-flex;align-items:center;gap:0.5rem;">
-        💬 WhatsApp Us
-      </a>
+      <a href="https://wa.me/923001234567" class="btn-primary">💬 WhatsApp Us</a>
     </div>
   </div>
 </div>
 
-<!-- FOOTER -->
+<!-- ══════ FOOTER ══════ -->
 <footer>
   <div class="footer-grid">
     <div class="footer-brand">
-      <div class="nav-logo" style="margin-bottom:0.2rem;">
-        <div class="logo-icon" style="width:36px;height:36px;font-size:1rem;">⚡</div>
-        <div class="logo-text" style="font-size:1rem;">Chaudhary <span style="color:var(--green)">Electronics</span></div>
+      <div style="display:flex;align-items:center;gap:0.55rem;">
+        <div class="logo-icon" style="width:32px;height:32px;font-size:0.95rem;">⚡</div>
+        <div class="logo-txt f-logo">Chaudhary <span>Electronics</span></div>
       </div>
-      <p>Your trusted home appliance partner. Quality products, honest prices, and unmatched service since day one.</p>
+      <p class="f-small">Your trusted home appliance partner. Quality products, honest prices, and unmatched service since day one.</p>
       <div class="footer-social">
         <div class="social-btn">📘</div>
         <div class="social-btn">📸</div>
@@ -904,242 +849,158 @@
     <div class="footer-col">
       <h5>Products</h5>
       <ul>
-        <li><a href="#">Ceiling Fans</a></li>
-        <li><a href="#">Air Conditioners</a></li>
-        <li><a href="#">Refrigerators</a></li>
-        <li><a href="#">Washing Machines</a></li>
-        <li><a href="#">LED TVs</a></li>
-        <li><a href="#">Microwaves</a></li>
+        <li><a href="#" class="f-small">Ceiling Fans</a></li>
+        <li><a href="#" class="f-small">Air Conditioners</a></li>
+        <li><a href="#" class="f-small">Refrigerators</a></li>
+        <li><a href="#" class="f-small">Washing Machines</a></li>
+        <li><a href="#" class="f-small">LED TVs</a></li>
+        <li><a href="#" class="f-small">Microwaves</a></li>
       </ul>
     </div>
     <div class="footer-col">
       <h5>Services</h5>
       <ul>
-        <li><a href="#">Free Delivery</a></li>
-        <li><a href="#">Installation</a></li>
-        <li><a href="#">Warranty Claims</a></li>
-        <li><a href="#">Repair & Service</a></li>
-        <li><a href="#">Installment Plans</a></li>
+        <li><a href="#" class="f-small">Free Delivery</a></li>
+        <li><a href="#" class="f-small">Installation</a></li>
+        <li><a href="#" class="f-small">Warranty Claims</a></li>
+        <li><a href="#" class="f-small">Repair & Service</a></li>
+        <li><a href="#" class="f-small">Installment Plans</a></li>
       </ul>
     </div>
     <div class="footer-col">
       <h5>Information</h5>
       <ul>
-        <li><a href="#">About Us</a></li>
-        <li><a href="#">Contact</a></li>
-        <li><a href="#">Privacy Policy</a></li>
-        <li><a href="#">Terms & Conditions</a></li>
-        <li><a href="#">Facebook Page</a></li>
+        <li><a href="#" class="f-small">About Us</a></li>
+        <li><a href="#" class="f-small">Contact</a></li>
+        <li><a href="#" class="f-small">Privacy Policy</a></li>
+        <li><a href="#" class="f-small">Terms & Conditions</a></li>
+        <li><a href="#" class="f-small">Facebook Page</a></li>
       </ul>
     </div>
   </div>
   <div class="footer-bottom">
-    <p>© 2024 Chaudhary Electronics & Fan House. All rights reserved.</p>
-    <p>Made with <span class="made">♥</span> in Pakistan 🇵🇰</p>
+    <p class="f-small">© 2024 Chaudhary Electronics & Fan House. All rights reserved.</p>
+    <p class="f-small">Made with <span class="made">♥</span> in Pakistan 🇵🇰</p>
   </div>
 </footer>
 
 <script>
-// ─── CURSOR ───
-const cursor = document.getElementById('cursor');
-const cursorRing = document.getElementById('cursorRing');
-let mx = 0, my = 0, rx = 0, ry = 0;
-document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; });
-(function moveCursor() {
-  rx += (mx - rx) * 0.18;
-  ry += (my - ry) * 0.18;
-  cursor.style.left = mx + 'px';
-  cursor.style.top = my + 'px';
-  cursorRing.style.left = rx + 'px';
-  cursorRing.style.top = ry + 'px';
-  requestAnimationFrame(moveCursor);
+/* ── CURSOR ── */
+const cur = document.getElementById('cursor');
+const ring = document.getElementById('cursorRing');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;});
+(function loop(){
+  rx+=(mx-rx)*.18; ry+=(my-ry)*.18;
+  cur.style.left=mx+'px'; cur.style.top=my+'px';
+  ring.style.left=rx+'px'; ring.style.top=ry+'px';
+  requestAnimationFrame(loop);
 })();
 
-// ─── MARQUEE ───
-const marqueeItems = [
-  { icon: '🌀', text: 'Ceiling Fans' },
-  { icon: '🔄', text: 'Exhaust Fans' },
-  { icon: '❄️', text: 'Air Conditioners' },
-  { icon: '🧊', text: 'Refrigerators' },
-  { icon: '🫧', text: 'Washing Machines' },
-  { icon: '📺', text: 'LED TVs' },
-  { icon: '🍳', text: 'Microwaves & Ovens' },
-  { icon: '💡', text: 'LED Bulbs & Lights' },
-  { icon: '🔌', text: 'Power Solutions' },
-  { icon: '🏠', text: 'Home Appliances' },
-];
-const track = document.getElementById('marqueeTrack');
-[...marqueeItems, ...marqueeItems].forEach(item => {
-  track.innerHTML += `<div class="marquee-item"><span>${item.icon}</span>${item.text}</div>`;
+/* ── THEME TOGGLE ── */
+const html = document.documentElement;
+const btn  = document.getElementById('themeToggle');
+let dark = true;
+btn.addEventListener('click',()=>{
+  dark=!dark;
+  html.setAttribute('data-theme', dark ? 'dark' : 'light');
 });
 
-// ─── PRODUCTS ───
-const products = [
-  {
-    cat: 'fan', name: 'Royal Ceiling Fan 56"',
-    desc: 'High-speed, energy-saving with decorative design and 3-speed control.',
-    price: '4,500', old: null, badge: 'Bestseller', badgeType: '',
-    img: 'https://images.unsplash.com/photo-1600585152220-90363fe7e115?w=600&q=80&auto=format&fit=crop'
-  },
-  {
-    cat: 'ac', name: 'Inverter AC 1.5 Ton',
-    desc: 'Energy-efficient inverter technology for fast cooling with low electricity.',
-    price: '89,000', old: '98,000', badge: 'Sale', badgeType: 'sale',
-    img: 'https://images.unsplash.com/photo-1583840908130-fc8c1f9c5e44?w=600&q=80&auto=format&fit=crop'
-  },
-  {
-    cat: 'fridge', name: 'Double Door Fridge 14 CFT',
-    desc: 'Spacious no-frost refrigerator with vegetable freshness zone.',
-    price: '65,000', old: null, badge: 'New', badgeType: '',
-    img: 'https://images.unsplash.com/photo-1571175443880-49e1d25b2bc5?w=600&q=80&auto=format&fit=crop'
-  },
-  {
-    cat: 'washing', name: 'Auto Washing Machine 8KG',
-    desc: 'Fully automatic front-load washer with multiple wash programs.',
-    price: '55,000', old: '62,000', badge: 'Sale', badgeType: 'sale',
-    img: 'https://images.unsplash.com/photo-1626806787461-102c1bfaaea1?w=600&q=80&auto=format&fit=crop'
-  },
-  {
-    cat: 'other', name: 'LED Smart TV 43"',
-    desc: 'Full HD Android Smart TV with built-in WiFi and streaming apps.',
-    price: '52,000', old: null, badge: 'New', badgeType: '',
-    img: 'https://images.unsplash.com/photo-1593359677879-a4bb92f829e1?w=600&q=80&auto=format&fit=crop'
-  },
-  {
-    cat: 'fan', name: 'Pedestal Fan 18"',
-    desc: 'Powerful oscillating stand fan with adjustable height and speed.',
-    price: '8,500', old: null, badge: null, badgeType: '',
-    img: 'https://images.unsplash.com/photo-1584568694244-14fbdf83bd30?w=600&q=80&auto=format&fit=crop'
-  },
-  {
-    cat: 'other', name: 'Microwave Oven 25L',
-    desc: 'Digital microwave with grill function and auto-cook programs.',
-    price: '22,000', old: '26,000', badge: 'Sale', badgeType: 'sale',
-    img: 'https://images.unsplash.com/photo-1574269909862-7e1d70bb8078?w=600&q=80&auto=format&fit=crop'
-  },
-  {
-    cat: 'ac', name: 'Split AC 1 Ton Non-Inverter',
-    desc: 'Budget-friendly air conditioner with fast cooling for small rooms.',
-    price: '65,000', old: null, badge: null, badgeType: '',
-    img: 'https://images.unsplash.com/photo-1621619856624-42fd193a0661?w=600&q=80&auto=format&fit=crop'
-  },
-  {
-    cat: 'fridge', name: 'Single Door Refrigerator 9 CFT',
-    desc: 'Compact and efficient fridge ideal for small families and offices.',
-    price: '38,000', old: null, badge: null, badgeType: '',
-    img: 'https://images.unsplash.com/photo-1584568694244-14fbdf83bd31?w=600&q=80&auto=format&fit=crop'
-  },
-  {
-    cat: 'other', name: 'Room Water Heater',
-    desc: 'Fast-heating electric water heater with safety thermostat and anti-rust tank.',
-    price: '12,000', old: '14,500', badge: 'Sale', badgeType: 'sale',
-    img: 'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&q=80&auto=format&fit=crop'
-  },
-  {
-    cat: 'fan', name: 'Table Fan 12"',
-    desc: 'Compact desk fan with 3-speed settings and 360° oscillation.',
-    price: '3,200', old: null, badge: null, badgeType: '',
-    img: 'https://images.unsplash.com/photo-1563861826100-9cb868fdbe1c?w=600&q=80&auto=format&fit=crop'
-  },
-  {
-    cat: 'washing', name: 'Semi-Auto Twin Tub 10KG',
-    desc: 'Dual-tub semi-automatic washer, durable and budget-friendly.',
-    price: '28,000', old: null, badge: null, badgeType: '',
-    img: 'https://images.unsplash.com/photo-1604335399105-a0c585fd81a1?w=600&q=80&auto=format&fit=crop'
-  },
+/* ── MARQUEE ── */
+const items=[
+  {i:'🌀',t:'Ceiling Fans'},{i:'🔄',t:'Exhaust Fans'},
+  {i:'❄️',t:'Air Conditioners'},{i:'🧊',t:'Refrigerators'},
+  {i:'🫧',t:'Washing Machines'},{i:'📺',t:'LED TVs'},
+  {i:'🍳',t:'Microwaves & Ovens'},{i:'💡',t:'LED Lights'},
+  {i:'🔌',t:'Power Solutions'},{i:'🏠',t:'Home Appliances'},
 ];
+const track=document.getElementById('marqueeTrack');
+[...items,...items].forEach(i=>{
+  track.innerHTML+=`<div class="marquee-item f-small"><span>${i.i}</span>${i.t}</div>`;
+});
 
-const catLabels = {
-  fan: 'Fans & Coolers',
-  ac: 'Air Conditioning',
-  fridge: 'Refrigerators',
-  washing: 'Washing Machines',
-  other: 'Electronics & Kitchen'
-};
+/* ── PRODUCTS ── */
+const products=[
+  {cat:'fan',   name:'Royal Ceiling Fan 56"',        desc:'High-speed, energy-saving with decorative design and 3-speed control.',   price:'4,500',  old:null,     badge:'Bestseller',badgeType:'',    img:'https://images.unsplash.com/photo-1600585152220-90363fe7e115?w=600&q=80&auto=format&fit=crop'},
+  {cat:'ac',    name:'Inverter AC 1.5 Ton',           desc:'Energy-efficient inverter tech for fast cooling with low electricity.',    price:'89,000', old:'98,000', badge:'Sale',      badgeType:'sale',img:'https://images.unsplash.com/photo-1583840908130-fc8c1f9c5e44?w=600&q=80&auto=format&fit=crop'},
+  {cat:'fridge',name:'Double Door Fridge 14 CFT',    desc:'Spacious no-frost refrigerator with vegetable freshness zone.',           price:'65,000', old:null,     badge:'New',       badgeType:'',    img:'https://images.unsplash.com/photo-1571175443880-49e1d25b2bc5?w=600&q=80&auto=format&fit=crop'},
+  {cat:'washing',name:'Auto Washing Machine 8KG',    desc:'Fully automatic front-load washer with multiple wash programs.',          price:'55,000', old:'62,000', badge:'Sale',      badgeType:'sale',img:'https://images.unsplash.com/photo-1626806787461-102c1bfaaea1?w=600&q=80&auto=format&fit=crop'},
+  {cat:'other', name:'LED Smart TV 43"',              desc:'Full HD Android Smart TV with built-in WiFi and streaming apps.',        price:'52,000', old:null,     badge:'New',       badgeType:'',    img:'https://images.unsplash.com/photo-1593359677879-a4bb92f829e1?w=600&q=80&auto=format&fit=crop'},
+  {cat:'fan',   name:'Pedestal Fan 18"',              desc:'Powerful oscillating stand fan with adjustable height and 3 speeds.',    price:'8,500',  old:null,     badge:null,        badgeType:'',    img:'https://images.unsplash.com/photo-1584568694244-14fbdf83bd30?w=600&q=80&auto=format&fit=crop'},
+  {cat:'other', name:'Microwave Oven 25L',            desc:'Digital microwave with grill function and auto-cook programs.',          price:'22,000', old:'26,000', badge:'Sale',      badgeType:'sale',img:'https://images.unsplash.com/photo-1574269909862-7e1d70bb8078?w=600&q=80&auto=format&fit=crop'},
+  {cat:'ac',    name:'Split AC 1 Ton',                desc:'Budget-friendly AC with fast cooling for small to medium rooms.',        price:'65,000', old:null,     badge:null,        badgeType:'',    img:'https://images.unsplash.com/photo-1621619856624-42fd193a0661?w=600&q=80&auto=format&fit=crop'},
+  {cat:'fridge',name:'Single Door Fridge 9 CFT',     desc:'Compact and efficient fridge ideal for small families and offices.',     price:'38,000', old:null,     badge:null,        badgeType:'',    img:'https://images.unsplash.com/photo-1571175443880-49e1d25b2bc5?w=600&q=80&auto=format&fit=crop'},
+  {cat:'other', name:'Room Water Heater',             desc:'Fast-heating electric water heater with safety thermostat and anti-rust tank.',price:'12,000',old:'14,500',badge:'Sale', badgeType:'sale',img:'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&q=80&auto=format&fit=crop'},
+  {cat:'fan',   name:'Table Fan 12"',                 desc:'Compact desk fan with 3-speed settings and quiet oscillation.',          price:'3,200',  old:null,     badge:null,        badgeType:'',    img:'https://images.unsplash.com/photo-1584568694244-14fbdf83bd30?w=600&q=80&auto=format&fit=crop'},
+  {cat:'washing',name:'Semi-Auto Twin Tub 10KG',     desc:'Dual-tub semi-automatic washer, durable and budget-friendly.',           price:'28,000', old:null,     badge:null,        badgeType:'',    img:'https://images.unsplash.com/photo-1604335399105-a0c585fd81a1?w=600&q=80&auto=format&fit=crop'},
+];
+const catLbl={fan:'Fans & Coolers',ac:'Air Conditioning',fridge:'Refrigerators',washing:'Washing Machines',other:'Electronics & Kitchen'};
 
-function renderProducts(filter = 'all') {
-  const grid = document.getElementById('productsGrid');
-  const filtered = filter === 'all' ? products : products.filter(p => p.cat === filter);
-  grid.innerHTML = filtered.map(p => `
+function renderProducts(filter){
+  const grid=document.getElementById('productsGrid');
+  const list=filter==='all'?products:products.filter(p=>p.cat===filter);
+  grid.innerHTML=list.map(p=>`
     <div class="product-card">
       <div class="product-img">
-        ${p.badge ? `<div class="product-badge ${p.badgeType}">${p.badge}</div>` : ''}
-        <img src="${p.img}" alt="${p.name}" loading="lazy"
-          onerror="this.parentElement.style.background='var(--bg3)';this.style.display='none'"/>
+        ${p.badge?`<div class="product-badge ${p.badgeType}">${p.badge}</div>`:''}
+        <img src="${p.img}" alt="${p.name}" loading="lazy" onerror="this.style.display='none'"/>
       </div>
       <div class="product-body">
-        <div class="product-cat">${catLabels[p.cat]}</div>
-        <div class="product-name">${p.name}</div>
-        <div class="product-desc">${p.desc}</div>
+        <div class="product-cat f-label">${catLbl[p.cat]}</div>
+        <div class="product-name f-card">${p.name}</div>
+        <div class="product-desc f-body">${p.desc}</div>
         <div class="product-footer">
-          <div class="product-price">
-            ${p.old ? `<span class="old">Rs. ${p.old}</span>` : ''}
+          <div class="product-price f-price">
+            ${p.old?`<span class="old">Rs. ${p.old}</span>`:''}
             Rs. ${p.price}
           </div>
-          <div class="product-btn" title="Enquire">+</div>
+          <div class="product-btn">+</div>
         </div>
       </div>
-    </div>
-  `).join('');
+    </div>`).join('');
 }
-renderProducts();
+renderProducts('all');
 
-function filterProducts(cat, btn) {
-  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
-  btn.classList.add('active');
+function filterProducts(cat,el){
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  el.classList.add('active');
   renderProducts(cat);
 }
 
-// ─── BRANDS ───
-const brands = [
-  { icon: '🌟', name: 'Gree' },
-  { icon: '💎', name: 'Haier' },
-  { icon: '🔵', name: 'Dawlance' },
-  { icon: '🟢', name: 'Orient' },
-  { icon: '🔶', name: 'PEL' },
-  { icon: '⚡', name: 'GFC' },
-  { icon: '🏆', name: 'Waves' },
-  { icon: '🌀', name: 'Royal' },
-  { icon: '🔴', name: 'Kenwood' },
-  { icon: '🟡', name: 'TCL' },
-  { icon: '🟣', name: 'Samsung' },
-  { icon: '🔷', name: 'LG' },
+/* ── BRANDS ── */
+const brands=[
+  {i:'🌟',n:'Gree'},{i:'💎',n:'Haier'},{i:'🔵',n:'Dawlance'},
+  {i:'🟢',n:'Orient'},{i:'🔶',n:'PEL'},{i:'⚡',n:'GFC'},
+  {i:'🏆',n:'Waves'},{i:'🌀',n:'Royal'},{i:'🔴',n:'Kenwood'},
+  {i:'🟡',n:'TCL'},{i:'🟣',n:'Samsung'},{i:'🔷',n:'LG'},
 ];
-document.getElementById('brandsGrid').innerHTML = brands.map(b =>
-  `<div class="brand-tile"><div class="b-icon">${b.icon}</div>${b.name}</div>`
+document.getElementById('brandsGrid').innerHTML=brands.map(b=>
+  `<div class="brand-tile"><div class="b-icon">${b.i}</div><span class="f-small">${b.n}</span></div>`
 ).join('');
 
-// ─── TESTIMONIALS ───
-const testis = [
-  { stars: '★★★★★', text: 'Bought a ceiling fan and a split AC from Chaudhary Electronics. Excellent quality, fast delivery, and the installation team was very professional. Highly recommended!', name: 'Ahmed Raza', loc: 'Lahore, Punjab', init: 'A' },
-  { stars: '★★★★★', text: 'Best prices in the market! I compared with 4 other shops and Chaudhary Electronics gave me the lowest price on my Haier refrigerator. Will buy again.', name: 'Fatima Malik', loc: 'Islamabad', init: 'F' },
-  { stars: '★★★★☆', text: 'Very helpful staff. They guided me on which washing machine was best for my family size and budget. The free installation was a great bonus!', name: 'Usman Tariq', loc: 'Rawalpindi', init: 'U' },
+/* ── TESTIMONIALS ── */
+const testis=[
+  {s:'★★★★★',t:'Bought a ceiling fan and a split AC from Chaudhary Electronics. Excellent quality, fast delivery, and the installation team was very professional. Highly recommended!',n:'Ahmed Raza',l:'Lahore, Punjab',i:'A'},
+  {s:'★★★★★',t:'Best prices in the market! I compared with 4 other shops and Chaudhary Electronics gave me the lowest price on my Haier refrigerator. Will definitely buy again.',n:'Fatima Malik',l:'Islamabad',i:'F'},
+  {s:'★★★★☆',t:'Very helpful staff. They guided me on which washing machine was best for my family size and budget. The free installation service was a great bonus!',n:'Usman Tariq',l:'Rawalpindi',i:'U'},
 ];
-document.getElementById('testiGrid').innerHTML = testis.map(t => `
+document.getElementById('testiGrid').innerHTML=testis.map(t=>`
   <div class="testi-card reveal">
-    <div class="testi-stars">${t.stars}</div>
-    <div class="testi-text">"${t.text}"</div>
+    <div class="testi-stars">${t.s}</div>
+    <div class="testi-text f-body">"${t.t}"</div>
     <div class="testi-author">
-      <div class="testi-avatar">${t.init}</div>
-      <div>
-        <div class="testi-name">${t.name}</div>
-        <div class="testi-loc">${t.loc}</div>
-      </div>
+      <div class="testi-avatar">${t.i}</div>
+      <div><div class="testi-name">${t.n}</div><div class="testi-loc f-small">${t.l}</div></div>
     </div>
-  </div>
-`).join('');
+  </div>`).join('');
 
-// ─── SCROLL REVEAL ───
-const revealEls = document.querySelectorAll('.reveal');
-const observer = new IntersectionObserver(entries => {
-  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); } });
-}, { threshold: 0.12 });
-revealEls.forEach(el => observer.observe(el));
-
-// Observe dynamically added elements
-setTimeout(() => {
-  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
-}, 500);
+/* ── SCROLL REVEAL ── */
+const obs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible');});
+},{threshold:0.09});
+function watchAll(){document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));}
+watchAll();
+setTimeout(watchAll,700);
 </script>
 </body>
 </html>
